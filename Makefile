@@ -20,7 +20,7 @@ ARCH_QEMU   = x86_64
 IMG         = qemu-image.img   # use create-image.sh to generate an image
 IMG_SIZE    = 1g
 IMG_MOUNT   = mount-point.dir
-PACKAGES    = vim
+PACKAGES    = vim,linux-perf,strace
 FS_TYPE     = ext4
 ARCH_DEBOOTSTRAP = amd64
 
@@ -53,6 +53,8 @@ copy: module img
 qemu: img
 	qemu-system-$(ARCH_QEMU) -kernel $(KERNEL_DIR)/arch/$(ARCH_KERNEL)/boot/bzImage -hda $(IMG) -append "root=/dev/sda console=ttyS0" --enable-kvm
 
+qemu-debug: img
+	qemu-system-$(ARCH_QEMU) -s -S -kernel $(KERNEL_DIR)/arch/$(ARCH_KERNEL)/boot/bzImage -hda $(IMG) -append "root=/dev/sda console=ttyS0" --enable-kvm
 
 $(IMG):
 	if [ -e $(IMG) ]; then rm $(IMG); fi
