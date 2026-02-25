@@ -38,6 +38,9 @@ static int __init hello_tracepoints_init(void)
   hello_tracepoints_tsk = kthread_run(hello_tracepoints_thread, NULL, "hello-tracepoints-thread");
   if (IS_ERR(hello_tracepoints_tsk))
     return -1;
+
+  /* Write something to the ringbuffer directly */
+  trace_printk("Hello, ftrace!");
   
   return 0;
 }

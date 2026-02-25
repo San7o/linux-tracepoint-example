@@ -43,7 +43,7 @@ Compilation
 To build and load the kernel module, you first need the kernel
 sources. In addition to building the module, we will also build the
 kernel and an image to boot it with qemu for development. This is
-adviced since kernel panics in your module may crash the system.
+advised since kernel panics in your module may crash the system.
 
 Download a kernel version:
 
